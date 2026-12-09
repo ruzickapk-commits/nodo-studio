@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodo Studio – programování, aplikace, videa</title>
+<meta name="description" content="Nodo Studio – programy na míru, webové aplikace a krátká videa. Rychle, levně a online.">
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--text:#e8eaf0;--muted:#9aa3b2;--accent:#5b8cff;--accent2:#33d1a0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(15,17,21,.9);backdrop-filter:blur(8px);border-bottom:1px solid #222733;z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.3rem;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  nav .links a{margin-left:20px;color:var(--muted);font-size:.95rem}
+  nav .links a:hover{color:var(--text)}
+  .lang{margin-left:20px;background:none;border:1px solid #333a48;color:var(--text);border-radius:6px;padding:4px 10px;cursor:pointer}
+  .hero{padding:100px 0 80px;text-align:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin-bottom:18px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:620px;margin:0 auto 32px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;font-weight:600}
+  .btn.ghost{background:none;border:1px solid #333a48;margin-left:10px;color:var(--text)}
+  section{padding:70px 0}
+  h2{font-size:1.9rem;margin-bottom:10px;text-align:center}
+  .sub{color:var(--muted);text-align:center;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid #232836;border-radius:14px;padding:26px}
+  .card .ico{font-size:2rem;margin-bottom:10px}
+  .card h3{margin-bottom:8px}
+  .card p,.card li{color:var(--muted);font-size:.97rem}
+  .card ul{margin:10px 0 0 18px}
+  .tag{display:inline-block;font-size:.75rem;background:#22293a;color:var(--accent2);padding:2px 8px;border-radius:20px;margin-bottom:10px}
+  .steps{counter-reset:s}
+  .steps .card{position:relative;padding-top:46px}
+  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:26px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  .contact{text-align:center}
+  footer{border-top:1px solid #222733;padding:26px 0;color:var(--muted);text-align:center;font-size:.9rem}
+  @media(max-width:640px){nav .links a{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <div class="logo">Nodo<span>Studio</span></div>
+  <div class="links">
+    <a href="#sluzby" data-cs="Služby" data-en="Services">Služby</a>
+    <a href="#projekty" data-cs="Projekty" data-en="Projects">Projekty</a>
+    <a href="#postup" data-cs="Jak to probíhá" data-en="How it works">Jak to probíhá</a>
+    <a href="#kontakt" data-cs="Kontakt" data-en="Contact">Kontakt</a>
+    <button class="lang" id="lang">EN</button>
+  </div>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 data-cs="Programy, aplikace a videa<br><em>na míru, rychle a online</em>" data-en="Software, apps and videos<br><em>custom-made, fast and online</em>">Programy, aplikace a videa<br><em>na míru, rychle a online</em></h1>
+  <p data-cs="Nodo Studio vám ušetří čas. Napíšu program, který udělá nudnou práci za vás, postavím web nebo aplikaci a vytvořím krátké video pro vaše sítě." data-en="Nodo Studio saves you time. I write programs that do the boring work for you, build websites and apps, and create short videos for your social media.">Nodo Studio vám ušetří čas. Napíšu program, který udělá nudnou práci za vás, postavím web nebo aplikaci a vytvořím krátké video pro vaše sítě.</p>
+  <a class="btn" href="#kontakt" data-cs="Chci nabídku" data-en="Get a quote">Chci nabídku</a>
+  <a class="btn ghost" href="#projekty" data-cs="Ukázky práce" data-en="See my work">Ukázky práce</a>
+</div></div>
+
+<section id="sluzby"><div class="wrap">
+  <h2 data-cs="Služby" data-en="Services">Služby</h2>
+  <p class="sub" data-cs="Tři věci, které umím nejlépe." data-en="Three things I do best.">Tři věci, které umím nejlépe.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">💻</div>
+      <h3 data-cs="Programování" data-en="Programming">Programování</h3>
+      <p data-cs="Skripty v Pythonu, které za vás udělají opakovanou práci." data-en="Python scripts that automate repetitive work.">Skripty v Pythonu, které za vás udělají opakovanou práci.</p>
+      <ul>
+        <li data-cs="úpravy a slučování tabulek (Excel, CSV)" data-en="editing and merging spreadsheets (Excel, CSV)">úpravy a slučování tabulek (Excel, CSV)</li>
+        <li data-cs="hromadné přejmenování a převod souborů" data-en="bulk renaming and file conversion">hromadné přejmenování a převod souborů</li>
+        <li data-cs="rozpoznávání objektů ve videu (AI)" data-en="object detection in video (AI)">rozpoznávání objektů ve videu (AI)</li>
+      </ul></div>
+    <div class="card"><div class="ico">📱</div>
+      <h3 data-cs="Weby a aplikace" data-en="Websites & apps">Weby a aplikace</h3>
+      <p data-cs="Moderní weby pro malé firmy a jednoduché webové aplikace." data-en="Modern websites for small businesses and simple web apps.">Moderní weby pro malé firmy a jednoduché webové aplikace.</p>
+      <ul>
+        <li data-cs="web pro autoservis, salon, řemeslníka" data-en="websites for garages, salons, tradespeople">web pro autoservis, salon, řemeslníka</li>
+        <li data-cs="funguje na mobilu i počítači" data-en="works on mobile and desktop">funguje na mobilu i počítači</li>
+        <li data-cs="hry a interaktivní aplikace v prohlížeči" data-en="browser games and interactive apps">hry a interaktivní aplikace v prohlížeči</li>
+      </ul></div>
+    <div class="card"><div class="ico">🎬</div>
+      <h3 data-cs="Videa" data-en="Videos">Videa</h3>
+      <p data-cs="Krátká videa a animace pro YouTube Shorts, TikTok a Instagram." data-en="Short videos and animations for YouTube Shorts, TikTok and Instagram.">Krátká videa a animace pro YouTube Shorts, TikTok a Instagram.</p>
+      <ul>
+        <li data-cs="animované příběhy" data-en="animated stories">animované příběhy</li>
+        <li data-cs="reklamní videa pro firmy" data-en="promo videos for businesses">reklamní videa pro firmy</li>
+        <li data-cs="titulky a střih" data-en="subtitles and editing">titulky a střih</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="projekty"><div class="wrap">
+  <h2 data-cs="Projekty" data-en="Projects">Projekty</h2>
+  <p class="sub" data-cs="Na čem pracuji." data-en="What I'm working on.">Na čem pracuji.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Python · AI</span>
+      <h3 data-cs="Počítadlo aut z videa" data-en="Traffic counter from video">Počítadlo aut z videa</h3>
+      <p data-cs="Program s umělou inteligencí (YOLO), který ve videu spočítá auta, kamiony, autobusy, kola i chodce a výsledky uloží do tabulky." data-en="An AI program (YOLO) that counts cars, trucks, buses, bikes and pedestrians in a video and saves the results to a spreadsheet.">Program s umělou inteligencí (YOLO), který ve videu spočítá auta, kamiony, autobusy, kola i chodce a výsledky uloží do tabulky.</p></div>
+    <div class="card"><span class="tag">JavaScript · 3D</span>
+      <h3>Kronika Sázavy</h3>
+      <p data-cs="Moje 3D hra ze středověkých Čech, hratelná přímo v prohlížeči. Otevřený svět, vedlejší úkoly, tajemné lidové pověsti." data-en="My 3D game set in medieval Bohemia, playable right in the browser. Open world, side quests and mysterious folk legends.">Moje 3D hra ze středověkých Čech, hratelná přímo v prohlížeči. Otevřený svět, vedlejší úkoly, tajemné lidové pověsti.</p></div>
+    <div class="card"><span class="tag">Animace</span>
+      <h3>Míša a zatoulaný stín</h3>
+      <p data-cs="Animovaný příběh pro děti ve formátu YouTube Shorts." data-en="An animated children's story in YouTube Shorts format.">Animovaný příběh pro děti ve formátu YouTube Shorts.</p></div>
+  </div>
+</div></section>
+
+<section id="postup"><div class="wrap">
+  <h2 data-cs="Jak to probíhá" data-en="How it works">Jak to probíhá</h2>
+  <p class="sub" data-cs="Vše online, písemně, bez zbytečných schůzek." data-en="Everything online, in writing, no unnecessary meetings.">Vše online, písemně, bez zbytečných schůzek.</p>
+  <div class="grid steps">
+    <div class="card"><h3 data-cs="Napíšete mi" data-en="You message me">Napíšete mi</h3><p data-cs="Popíšete, co potřebujete." data-en="Describe what you need.">Popíšete, co potřebujete.</p></div>
+    <div class="card"><h3 data-cs="Dostanete nabídku" data-en="You get a quote">Dostanete nabídku</h3><p data-cs="Cenu a termín znáte předem." data-en="You know the price and deadline upfront.">Cenu a termín znáte předem.</p></div>
+    <div class="card"><h3 data-cs="Hotovo" data-en="Done">Hotovo</h3><p data-cs="Dostanete výsledek, a když je potřeba, ještě ho upravím." data-en="You get the result, with revisions if needed.">Dostanete výsledek, a když je potřeba, ještě ho upravím.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="wrap">
+  <h2 data-cs="Kontakt" data-en="Contact">Kontakt</h2>
+  <p class="sub" data-cs="Objednávky brzy i přes Fiverr. Zatím mi napište přes GitHub." data-en="Orders via Fiverr coming soon. For now, reach me on GitHub.">Objednávky brzy i přes Fiverr. Zatím mi napište přes GitHub.</p>
+  <a class="btn" href="https://github.com/ruzickapk-commits" target="_blank" rel="noopener">GitHub</a>
+</div></section>
+
+<footer>© <span id="y"></span> Nodo Studio · Prokop Růžička</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  var lang = 'cs';
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'cs' ? 'en' : 'cs';
+    document.documentElement.lang = lang;
+    this.textContent = lang === 'cs' ? 'EN' : 'CZ';
+    document.querySelectorAll('[data-' + lang + ']').forEach(function (el) {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+  });
+</script>
+</body>
+</html>
