@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Automation Toolkit – 5 time-saving tools for Windows | Nodo Studio</title>
+<meta name="description" content="Five simple Windows tools in one window: merge spreadsheets, clean tables, pull tables out of PDFs, rename files and resize images. One-time price $9.">
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--text:#e8eaf0;--muted:#9aa3b2;--accent:#5b8cff;--accent2:#33d1a0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid #222733}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.3rem;color:var(--text)}
+  .logo span{color:var(--accent)}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:70px 0 50px}
+  .hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.15;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.1rem;margin-bottom:26px}
+  .price{font-size:2.2rem;font-weight:800;margin-right:16px;vertical-align:middle}
+  .price small{font-size:.9rem;color:var(--muted);font-weight:400}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 28px;border-radius:8px;font-weight:700;vertical-align:middle}
+  .btn:hover{filter:brightness(1.1)}
+  .note{color:var(--muted);font-size:.85rem;margin-top:12px}
+  /* fake app window */
+  .win{background:#f3f4f7;color:#1d2330;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;font-size:.85rem}
+  .win .bar{background:#dfe3ea;padding:8px 12px;display:flex;gap:6px;align-items:center}
+  .win .bar i{width:11px;height:11px;border-radius:50%;background:#c4c9d3;display:inline-block}
+  .win .bar b{margin-left:8px;font-weight:600}
+  .win .body{display:grid;grid-template-columns:150px 1fr;min-height:230px}
+  .win ul{list-style:none;background:#e8ebf1;padding:10px 0}
+  .win li{padding:7px 14px}
+  .win li.on{background:var(--accent);color:#fff}
+  .win .form{padding:16px}
+  .win label{display:block;font-size:.75rem;color:#5b6475;margin-top:8px}
+  .win .in{background:#fff;border:1px solid #cdd2dc;border-radius:5px;padding:6px 8px;margin-top:3px}
+  .win .go{margin-top:16px;background:var(--accent2);color:#fff;border-radius:5px;padding:7px 14px;display:inline-block;font-weight:600}
+  section{padding:50px 0}
+  h2{font-size:1.7rem;margin-bottom:26px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid #232836;border-radius:14px;padding:22px}
+  .card .ico{font-size:1.8rem;margin-bottom:6px}
+  .card h3{margin-bottom:6px;font-size:1.1rem}
+  .card p,.card li{color:var(--muted);font-size:.95rem}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .steps div{background:var(--card);border:1px solid #232836;border-radius:14px;padding:20px}
+  .steps b{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-bottom:8px}
+  details{background:var(--card);border:1px solid #232836;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin-top:8px}
+  .cta{text-align:center;background:linear-gradient(135deg,#1a2240,#14302a);border-radius:16px;padding:40px 20px}
+  footer{color:var(--muted);text-align:center;font-size:.85rem;padding:30px 0}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}.win .body{grid-template-columns:120px 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="logo" href="../../">Nodo<span>Studio</span></a><a href="../../#projekty">← All projects</a></nav></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Stop doing boring office work <em>by hand</em></h1>
+      <p>Office Automation Toolkit is 5 simple tools in one window. Pick a tool, choose your files, click <b>Run</b>. No coding, no subscription.</p>
+      <span class="price">$9 <small>one-time</small></span>
+      <a class="btn" id="buy" href="#">Get the Toolkit</a>
+      <p class="note">Windows 10 / 11 · needs free Python 3 (step-by-step guide included) · Česky: návod v češtině je součástí balíčku.</p>
+    </div>
+    <div class="win" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><b>Office Automation Toolkit</b></div>
+      <div class="body">
+        <ul><li class="on">Merge spreadsheets</li><li>Clean a table</li><li>PDF tables → Excel</li><li>Bulk rename</li><li>Resize images</li></ul>
+        <div class="form">
+          <label>Folder with Excel/CSV files</label><div class="in">C:\Reports\2026</div>
+          <label>Save result as</label><div class="in">all_reports.xlsx</div>
+          <span class="go">▶ Run</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">📊</div><h3>Merge spreadsheets</h3><p>Combine dozens of Excel or CSV files into one table in seconds. Adds a column showing which file each row came from.</p></div>
+      <div class="card"><div class="ico">🧹</div><h3>Clean a table</h3><p>Removes empty rows and duplicates, trims extra spaces, fixes e-mails, phone numbers and dates. Prints a short report of what changed.</p></div>
+      <div class="card"><div class="ico">📄</div><h3>PDF tables → Excel</h3><p>Pulls tables out of PDF invoices and reports and saves them as an Excel file you can sort and sum.</p></div>
+      <div class="card"><div class="ico">🏷️</div><h3>Bulk rename files</h3><p>Rename hundreds of files at once – add a prefix or numbering. A preview mode shows the new names before anything changes.</p></div>
+      <div class="card"><div class="ico">🖼️</div><h3>Resize images</h3><p>Shrink a whole folder of photos for the web or e-mail. Keeps the originals untouched.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Private by design</h3><p>Everything runs on your own computer. Your files are never uploaded anywhere.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1</b><p>Download the ZIP and unpack it.</p></div>
+      <div><b>2</b><p>Double-click <i>install_libraries.bat</i> once.</p></div>
+      <div><b>3</b><p>Double-click <i>Start Toolkit.bat</i>.</p></div>
+      <div><b>4</b><p>Pick a tool, choose files, click Run.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>Do I need to know programming?</summary><p>No. You only click buttons. The guide shows every step with simple words.</p></details>
+    <details><summary>Does it work on Mac?</summary><p>The scripts work on Mac and Linux too, but the one-click starters are made for Windows.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. You pay once and keep it.</p></details>
+    <details><summary>Can I get a custom tool for my own files?</summary><p>Yes – <a href="../../#kontakt">contact Nodo Studio</a> and describe what you need.</p></details>
+    <details><summary>Is the code open?</summary><p>Yes, the scripts are on <a href="https://github.com/ruzickapk-commits/python-automation">GitHub</a>. The Toolkit adds the simple window, the starters and the guides, so you don't have to set anything up.</p></details>
+  </section>
+
+  <section class="cta">
+    <h2>Save hours every month for $9</h2>
+    <a class="btn" href="#" onclick="document.getElementById('buy').click();return false">Get the Toolkit</a>
+  </section>
+</main>
+<footer>© 2026 Nodo Studio · <a href="../../">nodo-studio</a></footer>
+</body>
+</html>
