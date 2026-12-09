@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavárna U Mlýna – ukázkový web</title>
+<meta name="description" content="Ukázkový web pro vymyšlenou kavárnu a pekárnu. Vytvořilo Nodo Studio.">
+<style>
+  :root{--crust:#7a4a24;--cream:#fbf3e6;--ink:#2b1d12;--sage:#5f7a5a;--muted:#7d6b5c;--paper:#fffaf2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+  a{color:inherit}
+  .demo{background:#ffd54a;color:#3a2a00;text-align:center;font-size:.85rem;padding:6px 12px}
+  .demo a{font-weight:700}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:20px 0}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font:700 1.5rem Georgia,serif;color:var(--crust)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
+  nav ul a{text-decoration:none;color:var(--muted)}
+  .pill{background:var(--crust);color:#fff;text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:600;white-space:nowrap}
+  @media(max-width:720px){nav ul{display:none}}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:30px 0 70px}
+  .hero h1{font:400 clamp(2.2rem,5vw,3.4rem)/1.08 Georgia,serif;margin-bottom:16px}
+  .hero h1 em{color:var(--crust)}
+  .hero p{color:var(--muted);font-size:1.1rem;margin-bottom:26px;max-width:460px}
+  .open{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #ead9c2;border-radius:30px;padding:6px 14px;font-size:.9rem;margin-bottom:18px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#9aa0a6}
+  .dot.on{background:#3a9a4a}
+  .hero svg{width:100%;height:auto}
+  @media(max-width:720px){.hero{grid-template-columns:1fr}}
+  section{padding:64px 0}
+  h2{font:400 clamp(1.8rem,3.4vw,2.4rem) Georgia,serif;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:30px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tabs button{font:inherit;font-weight:600;border:1px solid #e0cdb2;background:#fff;color:var(--ink);padding:9px 16px;border-radius:30px;cursor:pointer;min-height:44px}
+  .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .menu{background:var(--paper);border-radius:16px;padding:8px 24px}
+  .item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed #e6d4bb}
+  .item:last-child{border:0}
+  .item small{display:block;color:var(--muted)}
+  .item b{white-space:nowrap}
+  .band{background:var(--sage);color:#fff}
+  .band .lead{color:#e3ecdf}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .card{background:rgba(255,255,255,.1);border-radius:14px;padding:22px}
+  .card h3{margin-bottom:6px}
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:720px){.visit{grid-template-columns:1fr}}
+  .hours div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ead9c2}
+  form{display:grid;gap:12px;background:var(--paper);padding:22px;border-radius:14px}
+  input,select{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #dcc6a8;border-radius:10px;width:100%;background:#fff}
+  button.send{font:inherit;font-weight:700;background:var(--crust);color:#fff;border:0;border-radius:30px;padding:13px;cursor:pointer}
+  #ok{display:none;color:#2f7a3a;font-weight:600}
+  footer{text-align:center;padding:28px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="demo">Ukázkový web pro vymyšlenou firmu. Vytvořilo <a href="../../">Nodo Studio</a>.</div>
+<header><div class="wrap"><nav>
+  <div class="logo">Kavárna U Mlýna</div>
+  <ul><li><a href="#menu">Nabídka</a></li><li><a href="#pecivo">Pečivo</a></li><li><a href="#navsteva">Otevírací doba</a></li></ul>
+  <a class="pill" href="#objednat">Objednat dort</a>
+</nav></div></header>
+
+<div class="wrap hero">
+  <div>
+    <div class="open"><span class="dot" id="dot"></span><span id="openTxt">Otevírací doba níže</span></div>
+    <h1>Káva, chleba z kvásku a <em>dorty na objednávku</em></h1>
+    <p>Malá rodinná kavárna s vlastní pekárnou. Každé ráno pečeme chleba a croissanty a o víkendu i koláče podle babičky.</p>
+    <a class="pill" href="#menu">Prohlédnout nabídku</a>
+  </div>
+  <svg viewBox="0 0 400 300" aria-label="Ilustrace šálku kávy a croissantu">
+    <ellipse cx="200" cy="262" rx="170" ry="22" fill="#ead9c2"/>
+    <ellipse cx="160" cy="236" rx="110" ry="18" fill="#fff" stroke="#e0cdb2" stroke-width="3"/>
+    <path d="M90 130 h140 v60 q0 50 -70 50 q-70 0 -70 -50z" fill="#fff" stroke="#e0cdb2" stroke-width="3"/>
+    <path d="M230 150 q40 0 40 25 q0 25 -40 25" fill="none" stroke="#e0cdb2" stroke-width="10"/>
+    <ellipse cx="160" cy="132" rx="70" ry="12" fill="#6b3f1f"/>
+    <path d="M150 128 q10 -8 20 0 q-10 8 -20 0z" fill="#e9c9a2"/>
+    <path d="M130 100 q-12 -20 4 -36 q12 -14 0 -30" fill="none" stroke="#d9c4a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M170 96 q-12 -20 4 -36 q12 -14 0 -30" fill="none" stroke="#d9c4a8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M275 232 q55 -60 110 0 q-20 18 -55 18 q-35 0 -55 -18z" fill="#d89a4e"/>
+    <path d="M300 222 q30 -40 60 0" fill="none" stroke="#b5773a" stroke-width="5"/>
+    <path d="M315 214 l-6 18 M330 205 l0 22 M345 214 l6 18" stroke="#b5773a" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+  <h2>Nabídka</h2>
+  <p class="lead">Ceny včetně DPH. Mléko si můžete vyměnit za ovesné nebo mandlové.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="kava">Káva</button>
+    <button role="tab" aria-selected="false" data-t="sladke">Sladké</button>
+    <button role="tab" aria-selected="false" data-t="snidane">Snídaně</button>
+  </div>
+  <div class="menu" id="menuList"></div>
+</div></section>
+
+<section id="pecivo" class="band"><div class="wrap">
+  <h2>Z naší pekárny</h2>
+  <p class="lead">Pečeme každé ráno od 5:00. Co nestihneme prodat, darujeme.</p>
+  <div class="grid">
+    <div class="card"><h3>Kváskový chleba</h3><p>Pomalé kynutí 24 hodin, křupavá kůrka. 89 Kč / 800 g</p></div>
+    <div class="card"><h3>Máslové croissanty</h3><p>Francouzské těsto z pravého másla. 45 Kč / kus</p></div>
+    <div class="card"><h3>Dorty na objednávku</h3><p>Narozeniny, svatby, firemní akce. Od 690 Kč, objednávka 3 dny předem.</p></div>
+  </div>
+</div></section>
+
+<section id="navsteva"><div class="wrap visit">
+  <div>
+    <h2>Otevírací doba</h2>
+    <p class="lead">Mlýnská 3, Městečko (vymyšlená adresa)</p>
+    <div class="hours" id="hours"></div>
+  </div>
+  <form id="objednat">
+    <h3>Objednat dort</h3>
+    <input required placeholder="Jméno" aria-label="Jméno">
+    <input required type="tel" placeholder="Telefon" aria-label="Telefon">
+    <select aria-label="Druh dortu"><option>Čokoládový</option><option>Ovocný</option><option>Mrkvový</option><option>Podle domluvy</option></select>
+    <input type="date" aria-label="Datum vyzvednutí">
+    <button class="send">Odeslat objednávku</button>
+    <p id="ok">Děkujeme! Toto je ukázka, objednávka se nikam neodesílá.</p>
+  </form>
+</div></section>
+
+<footer>© Kavárna U Mlýna (vymyšlená firma) · Web vytvořilo <a href="../../">Nodo Studio</a></footer>
+<script>
+{
+  const MENU = {
+    kava: [['Espresso', 'jednoduché, z čerstvě pražených zrn', '55 Kč'], ['Cappuccino', 'espresso a našlehané mléko', '75 Kč'], ['Flat white', 'dvojité espresso, méně pěny', '85 Kč'], ['Filtrovaná káva', 'každý den jiná zrna', '65 Kč']],
+    sladke: [['Croissant s máslem', 'z naší pekárny', '45 Kč'], ['Mrkvový dort', 'se smetanovým krémem', '89 Kč'], ['Koláč podle babičky', 'jen o víkendu', '39 Kč']],
+    snidane: [['Kváskový chleba s vajíčkem', 'a čerstvou zeleninou', '135 Kč'], ['Ovesná kaše', 's ovocem a ořechy', '115 Kč'], ['Croissant se šunkou a sýrem', 'zapečený', '99 Kč']]
+  };
+  const list = document.getElementById('menuList');
+  const show = (t) => {
+    list.innerHTML = MENU[t].map(([n, d, p]) => '<div class="item"><span>' + n + '<small>' + d + '</small></span><b>' + p + '</b></div>').join('');
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+  show('kava');
+
+  // otevírací doba a „právě otevřeno“ podle aktuálního času
+  const HOURS = [['Pondělí', 7, 18], ['Úterý', 7, 18], ['Středa', 7, 18], ['Čtvrtek', 7, 18], ['Pátek', 7, 20], ['Sobota', 8, 20], ['Neděle', 8, 16]];
+  document.getElementById('hours').innerHTML = HOURS.map(([d, a, b]) => '<div><span>' + d + '</span><b>' + a + ':00 – ' + b + ':00</b></div>').join('');
+  const now = new Date(), day = HOURS[(now.getDay() + 6) % 7], h = now.getHours() + now.getMinutes() / 60, open = h >= day[1] && h < day[2];
+  document.getElementById('dot').classList.toggle('on', open);
+  document.getElementById('openTxt').textContent = open ? 'Právě máme otevřeno do ' + day[2] + ':00' : 'Teď máme zavřeno, otevírací dobu najdete níže';
+
+  document.getElementById('objednat').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('ok').style.display = 'block';
+    this.reset();
+  });
+}
+</script>
+</body>
+</html>
