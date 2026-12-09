@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoservis U Mostu – ukázkový web</title>
+<meta name="description" content="Ukázkový web pro vymyšlený autoservis. Vytvořilo Nodo Studio.">
+<style>
+  :root{--ink:#16181d;--paper:#f4f2ee;--steel:#2b3038;--orange:#f26a1b;--muted:#6b7078}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  a{color:inherit}
+  .demo{background:#ffd54a;color:#3a2a00;text-align:center;font-size:.85rem;padding:6px 12px}
+  .demo a{font-weight:700}
+  header{background:var(--steel);color:#fff}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.3px}
+  .logo b{color:var(--orange)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.95rem}
+  nav ul a{text-decoration:none;opacity:.85}
+  nav ul a:hover{opacity:1}
+  .call{background:var(--orange);color:#fff;text-decoration:none;padding:9px 16px;border-radius:6px;font-weight:700;white-space:nowrap}
+  .hero{background:linear-gradient(110deg,var(--steel) 0 55%,#1d2128 55%);color:#fff;padding:80px 0 90px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin-bottom:16px}
+  .hero h1 span{color:var(--orange)}
+  .hero p{color:#c9cdd4;font-size:1.1rem;margin-bottom:28px;max-width:520px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:6px;font-weight:700;text-decoration:none}
+  .btn.o{background:var(--orange);color:#fff}
+  .btn.g{border:2px solid #5a606a;color:#fff}
+  .hero svg{width:100%;height:auto}
+  @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}nav ul{display:none}}
+  section{padding:70px 0}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:36px;max-width:620px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .card{background:#fff;border-radius:10px;padding:24px;border-top:4px solid var(--orange);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card h3{margin-bottom:6px;font-size:1.1rem}
+  .card p{color:var(--muted);font-size:.95rem}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #eceae5}
+  th{background:var(--steel);color:#fff;font-weight:600}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  .why{background:var(--steel);color:#fff}
+  .why .lead{color:#c9cdd4}
+  .stat{font-size:2.4rem;font-weight:800;color:var(--orange)}
+  .why .card{background:#343a44;box-shadow:none}
+  .why .card p{color:#c9cdd4}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:800px){.contact .wrap{grid-template-columns:1fr}}
+  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #d8d4cc}
+  form{display:grid;gap:12px;background:#fff;padding:24px;border-radius:10px}
+  input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cfcac0;border-radius:6px;width:100%}
+  button{font:inherit;font-weight:700;background:var(--orange);color:#fff;border:0;border-radius:6px;padding:13px;cursor:pointer}
+  #ok{display:none;color:#2a7a3a;font-weight:600}
+  footer{background:#111318;color:#9aa0a8;font-size:.9rem;padding:26px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo">Ukázkový web pro vymyšlenou firmu. Vytvořilo <a href="../../">Nodo Studio</a>.</div>
+<header><div class="wrap"><nav>
+  <div class="logo">Autoservis <b>U Mostu</b></div>
+  <ul><li><a href="#sluzby">Služby</a></li><li><a href="#cenik">Ceník</a></li><li><a href="#proc">Proč my</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <a class="call" href="#kontakt">Objednat servis</a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Vaše auto v dobrých rukou. <span>Rychle a za férovou cenu.</span></h1>
+    <p>Servis všech značek, pneuservis a příprava na STK. Cenu vždycky víte předem a bez vašeho souhlasu nic navíc neopravíme.</p>
+    <div class="btns"><a class="btn o" href="#kontakt">Objednat se online</a><a class="btn g" href="#cenik">Zobrazit ceník</a></div>
+  </div>
+  <svg viewBox="0 0 400 260" aria-label="Ilustrace auta na zvedáku">
+    <rect x="40" y="200" width="320" height="10" rx="3" fill="#5a606a"/>
+    <rect x="90" y="150" width="14" height="50" fill="#6b7078"/><rect x="296" y="150" width="14" height="50" fill="#6b7078"/>
+    <rect x="70" y="144" width="260" height="10" rx="3" fill="#f26a1b"/>
+    <path d="M70 130 Q80 92 130 86 L170 58 Q190 46 230 46 L270 48 Q300 52 318 84 L340 90 Q356 96 356 118 L356 130 Z" fill="#e8e6e1"/>
+    <path d="M178 64 Q192 54 226 54 L262 56 Q284 60 298 84 L170 86 Z" fill="#9fb6c8"/>
+    <rect x="228" y="54" width="6" height="32" fill="#e8e6e1"/>
+    <circle cx="125" cy="132" r="24" fill="#22262d"/><circle cx="125" cy="132" r="10" fill="#9aa0a8"/>
+    <circle cx="300" cy="132" r="24" fill="#22262d"/><circle cx="300" cy="132" r="10" fill="#9aa0a8"/>
+    <rect x="340" y="104" width="14" height="8" rx="2" fill="#ffd54a"/>
+    <g transform="translate(20 40) rotate(-30)"><rect x="0" y="0" width="70" height="12" rx="6" fill="#c9cdd4"/><circle cx="68" cy="6" r="12" fill="none" stroke="#c9cdd4" stroke-width="7"/></g>
+  </svg>
+</div></div>
+
+<section id="sluzby"><div class="wrap">
+  <h2>Služby</h2>
+  <p class="lead">Všechno pro vaše auto pod jednou střechou. Opravujeme osobní auta a dodávky do 3,5 tuny.</p>
+  <div class="grid">
+    <div class="card"><h3>Pravidelný servis</h3><p>Výměna oleje a filtrů podle předpisu výrobce, kontrola brzd a kapalin.</p></div>
+    <div class="card"><h3>Pneuservis</h3><p>Přezutí, vyvážení a uskladnění pneumatik. Na přezutí je čekání do 30 minut.</p></div>
+    <div class="card"><h3>Příprava na STK</h3><p>Zkontrolujeme vše, na co se technik dívá, a auto na STK rovnou odvezeme.</p></div>
+    <div class="card"><h3>Diagnostika</h3><p>Počítačová diagnostika všech značek. Najdeme, proč svítí kontrolka.</p></div>
+    <div class="card"><h3>Klimatizace</h3><p>Plnění a dezinfekce klimatizace, aby v létě chladila a nezapáchala.</p></div>
+    <div class="card"><h3>Brzdy a podvozek</h3><p>Destičky, kotouče, tlumiče a geometrie kol.</p></div>
+  </div>
+</div></section>
+
+<section id="cenik" style="padding-top:0"><div class="wrap">
+  <h2>Ceník</h2>
+  <p class="lead">Orientační ceny práce včetně DPH. Díly účtujeme podle skutečné ceny.</p>
+  <table>
+    <thead><tr><th>Služba</th><th>Cena od</th></tr></thead>
+    <tbody>
+      <tr><td>Výměna oleje a filtru</td><td>690 Kč</td></tr>
+      <tr><td>Přezutí pneumatik (4 kola)</td><td>800 Kč</td></tr>
+      <tr><td>Počítačová diagnostika</td><td>450 Kč</td></tr>
+      <tr><td>Plnění klimatizace</td><td>1 290 Kč</td></tr>
+      <tr><td>Příprava na STK a odvoz</td><td>990 Kč</td></tr>
+      <tr><td>Výměna brzdových destiček (náprava)</td><td>890 Kč</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="proc" class="why"><div class="wrap">
+  <h2>Proč k nám</h2>
+  <p class="lead">Malý servis, kde vás znají jménem.</p>
+  <div class="grid">
+    <div class="card"><div class="stat">24 h</div><p>Běžný servis máte hotový do druhého dne.</p></div>
+    <div class="card"><div class="stat">0 Kč</div><p>Opravy navíc jen po telefonu s vaším souhlasem.</p></div>
+    <div class="card"><div class="stat">12 měs.</div><p>Záruka na odvedenou práci.</p></div>
+  </div>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="wrap">
+  <div>
+    <h2>Kontakt</h2>
+    <p class="lead">Mostní 12, 100 00 Městečko (vymyšlená adresa)</p>
+    <div class="hours">
+      <div><span>Pondělí – pátek</span><b>7:00 – 17:00</b></div>
+      <div><span>Sobota</span><b>8:00 – 12:00</b></div>
+      <div><span>Neděle</span><b>zavřeno</b></div>
+    </div>
+  </div>
+  <form id="f">
+    <h3>Objednat servis</h3>
+    <input required placeholder="Jméno" aria-label="Jméno">
+    <input required type="tel" placeholder="Telefon" aria-label="Telefon">
+    <select aria-label="Služba"><option>Pravidelný servis</option><option>Pneuservis</option><option>Příprava na STK</option><option>Diagnostika</option><option>Jiné</option></select>
+    <textarea rows="3" placeholder="Značka auta a co je potřeba" aria-label="Poznámka"></textarea>
+    <button>Odeslat poptávku</button>
+    <p id="ok">Děkujeme! Toto je ukázka, poptávka se nikam neodesílá.</p>
+  </form>
+</div></section>
+
+<footer>© Autoservis U Mostu (vymyšlená firma) · Web vytvořilo <a href="../../">Nodo Studio</a></footer>
+<script>
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('ok').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
