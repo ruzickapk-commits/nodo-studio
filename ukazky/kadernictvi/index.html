@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Lilie – ukázkový web</title>
+<meta name="description" content="Ukázkový web pro vymyšlené kadeřnictví. Vytvořilo Nodo Studio.">
+<style>
+  :root{--rose:#c9897a;--deep:#3d2b2b;--cream:#fbf6f1;--sand:#efe4da;--muted:#7a6a66}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;color:var(--deep);background:var(--cream);line-height:1.65}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  .demo{background:#ffd54a;color:#3a2a00;text-align:center;font:.85rem system-ui,sans-serif;padding:6px 12px}
+  .demo a{font-weight:700}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-size:1.6rem;font-style:italic;letter-spacing:.5px}
+  nav ul{display:flex;gap:24px;list-style:none;font:.95rem system-ui,sans-serif}
+  nav ul a{text-decoration:none;color:var(--muted)}
+  .book{font:600 .95rem system-ui,sans-serif;background:var(--deep);color:#fff;text-decoration:none;padding:10px 18px;border-radius:30px;white-space:nowrap}
+  @media(max-width:760px){nav ul{display:none}}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0 80px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;font-weight:400;margin-bottom:18px}
+  .hero h1 em{color:var(--rose)}
+  .hero p{font:1.1rem/1.6 system-ui,sans-serif;color:var(--muted);margin-bottom:28px;max-width:460px}
+  .btn{display:inline-block;font:600 1rem system-ui,sans-serif;background:var(--rose);color:#fff;text-decoration:none;padding:14px 28px;border-radius:30px}
+  .art{aspect-ratio:1/1;border-radius:50% 50% 12px 12px;background:var(--sand);overflow:hidden}
+  .art svg{width:100%;height:100%}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}.art{max-width:360px}}
+  section{padding:70px 0}
+  h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:400;margin-bottom:8px}
+  .lead{font-family:system-ui,sans-serif;color:var(--muted);margin-bottom:36px}
+  .price{background:#fff;border-radius:16px;padding:12px 28px}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--sand);font-family:system-ui,sans-serif}
+  .row:last-child{border:0}
+  .row small{display:block;color:var(--muted)}
+  .row b{white-space:nowrap}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .team{background:var(--sand)}
+  .person{text-align:center;font-family:system-ui,sans-serif}
+  .person .av{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font:italic 2.2rem Georgia,serif;color:#fff}
+  .person p{color:var(--muted);font-size:.95rem}
+  form{display:grid;gap:12px;font-family:system-ui,sans-serif}
+  input,select{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #dccbbd;border-radius:10px;background:#fff;width:100%}
+  button{font:600 1rem system-ui,sans-serif;background:var(--deep);color:#fff;border:0;border-radius:30px;padding:14px;cursor:pointer}
+  #ok{display:none;color:#3a7a4a;font-weight:600}
+  .info p{font-family:system-ui,sans-serif;margin-bottom:6px}
+  footer{text-align:center;padding:30px 0;font:.9rem system-ui,sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="demo">Ukázkový web pro vymyšlenou firmu. Vytvořilo <a href="../../">Nodo Studio</a>.</div>
+<header><div class="wrap"><nav>
+  <div class="logo">Salon Lilie</div>
+  <ul><li><a href="#cenik">Ceník</a></li><li><a href="#tym">Náš tým</a></li><li><a href="#objednat">Objednat</a></li></ul>
+  <a class="book" href="#objednat">Rezervovat termín</a>
+</nav></div></header>
+
+<div class="wrap hero">
+  <div>
+    <h1>Vlasy, ve kterých se <em>cítíte sami sebou</em></h1>
+    <p>Dámské a pánské kadeřnictví v klidném prostředí. Poradíme vám se střihem i barvou a vždy si na vás uděláme čas.</p>
+    <a class="btn" href="#objednat">Objednat se online</a>
+  </div>
+  <div class="art"><svg viewBox="0 0 300 300" aria-label="Ilustrace účesu">
+    <circle cx="150" cy="300" r="150" fill="#e3cfc0"/>
+    <ellipse cx="150" cy="150" rx="70" ry="82" fill="#6b4234"/>
+    <ellipse cx="150" cy="160" rx="48" ry="58" fill="#f1d6c4"/>
+    <path d="M86 150 Q90 80 150 74 Q214 80 214 150 Q206 112 172 104 Q150 126 104 122 Q92 134 86 150Z" fill="#6b4234"/>
+    <path d="M86 150 Q78 230 110 250 L104 190Z" fill="#6b4234"/><path d="M214 150 Q222 230 190 250 L196 190Z" fill="#6b4234"/>
+    <rect x="132" y="210" width="36" height="34" fill="#f1d6c4"/>
+    <path d="M60 300 Q70 240 150 236 Q230 240 240 300Z" fill="#c9897a"/>
+    <g fill="#c9897a"><circle cx="238" cy="70" r="8"/><circle cx="252" cy="58" r="8"/><circle cx="252" cy="82" r="8"/><circle cx="266" cy="70" r="8"/><circle cx="252" cy="70" r="6" fill="#f3d9a4"/></g>
+  </svg></div>
+</div>
+
+<section id="cenik" style="padding-top:0"><div class="wrap">
+  <h2>Ceník</h2>
+  <p class="lead">Ceny jsou orientační a závisí na délce vlasů.</p>
+  <div class="price">
+    <div class="row"><span>Dámský střih<small>mytí, střih, foukaná</small></span><b>od 590 Kč</b></div>
+    <div class="row"><span>Pánský střih<small>mytí a střih</small></span><b>350 Kč</b></div>
+    <div class="row"><span>Barvení<small>včetně střihu a foukané</small></span><b>od 1 290 Kč</b></div>
+    <div class="row"><span>Melír<small>fólie nebo balayage</small></span><b>od 1 690 Kč</b></div>
+    <div class="row"><span>Společenský účes<small>svatba, ples</small></span><b>od 890 Kč</b></div>
+    <div class="row"><span>Dětský střih<small>do 12 let</small></span><b>250 Kč</b></div>
+  </div>
+</div></section>
+
+<section id="tym" class="team"><div class="wrap">
+  <h2>Náš tým</h2>
+  <p class="lead">Vymyšlené kadeřnice pro ukázku.</p>
+  <div class="cols">
+    <div class="person"><div class="av" style="background:#c9897a">J</div><h3>Jana</h3><p>Barvení a melíry</p></div>
+    <div class="person"><div class="av" style="background:#8a6a5a">K</div><h3>Klára</h3><p>Střihy a společenské účesy</p></div>
+    <div class="person"><div class="av" style="background:#5a4a48">M</div><h3>Martin</h3><p>Pánské střihy a úprava vousů</p></div>
+  </div>
+</div></section>
+
+<section id="objednat"><div class="wrap cols">
+  <div class="info">
+    <h2>Objednat se</h2>
+    <p class="lead">Vyberte službu a čas, ozveme se s potvrzením.</p>
+    <p><b>Adresa:</b> Květinová 5, Městečko (vymyšlená)</p>
+    <p><b>Otevřeno:</b> út–pá 9:00–18:00, so 8:00–12:00</p>
+  </div>
+  <form id="f">
+    <input required placeholder="Jméno" aria-label="Jméno">
+    <input required type="tel" placeholder="Telefon" aria-label="Telefon">
+    <select aria-label="Služba"><option>Dámský střih</option><option>Pánský střih</option><option>Barvení</option><option>Melír</option><option>Společenský účes</option><option>Dětský střih</option></select>
+    <input type="date" aria-label="Datum">
+    <button>Odeslat rezervaci</button>
+    <p id="ok">Děkujeme! Toto je ukázka, rezervace se nikam neodesílá.</p>
+  </form>
+</div></section>
+
+<footer>© Salon Lilie (vymyšlená firma) · Web vytvořilo <a href="../../">Nodo Studio</a></footer>
+<script>
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('ok').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
